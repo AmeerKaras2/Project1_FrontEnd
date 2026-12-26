@@ -1,0 +1,26 @@
+Documentation to recall what I did at each step and why
+
+Note 1: multiple github accounts
+I've created a new github account for these new projects (so that I can pretend that I complete every project I set out to do), 
+but I still want to complete any alleged old projects tied to my old github account. 
+
+So, I want to be able to switch between my two github accounts with little issue.
+To achieve this, instead of using tokens I need to switch to SSH auth. I've gotten claude to summarise the steps in more detail here:
+
+Identified the permission conflict: My system was cached with credentials for the old account, which lacked write access to the repository owned by the new account, resulting in the initial Git 403 Forbidden error.
+Cleared out mismatched credentials: I removed the old, automatically sent GitHub credentials from the Windows Credential Manager to stop the system from sending the wrong login info.
+Generated separate SSH keys: I created two unique, secure cryptographic keys (one for the new account and one for the old account) so each account has its own unique digital signature.
+Linked the keys to GitHub: I copied the public versions of those keys and added them to their respective GitHub account settings so GitHub could recognize my machine.
+Created an SSH Config file: I used the built-in nano terminal editor to create a routing file (~/.ssh/config) that maps each GitHub account to its specific SSH key.
+Established account nicknames (aliases): Within that config file, I defined custom host aliases (one for the new account and one for the old account) to tell Git exactly which identity to use per repository.
+Updated the repository remote URL: I changed the project’s link to use the new account’s SSH alias rather than the default HTTPS link, routing the traffic through the correct key.
+Verified the secure handshake: I ran an authentication check (ssh -T) to securely add GitHub to my system’s known hosts and confirm that GitHub successfully logged me into the new account.
+
+
+
+Note 2: Pages and components
+I'm designing the application's pages and I've decided that I want to start off with a homepage (main landing page, small summary of relevant updates to trading portfolio and market updates), 
+markets page (divided into sections: watchlist (collapsed to show top 5, with the option to expand), top 5 daily jumps in value, top 5 daily falls in value),
+and a portfolio page for a deeper dive into total profits, daily changes, etc.
+
+I want pages to compose components as I think that this will make the codebase much more readable, so I'll have smaller components that get used/re-used for each page's layout.
