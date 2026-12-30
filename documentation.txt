@@ -1,5 +1,7 @@
 Documentation to recall what I did at each step and why
 
+
+
 Note 1: multiple github accounts
 I've created a new github account for these new projects (so that I can pretend that I complete every project I set out to do), 
 but I still want to complete any alleged old projects tied to my old github account. 
@@ -23,4 +25,12 @@ I'm designing the application's pages and I've decided that I want to start off 
 markets page (divided into sections: watchlist (collapsed to show top 5, with the option to expand), top 5 daily jumps in value, top 5 daily falls in value),
 and a portfolio page for a deeper dive into total profits, daily changes, etc.
 
-I want pages to compose components as I think that this will make the codebase much more readable, so I'll have smaller components that get used/re-used for each page's layout.
+I want pages to be composed of components as I think that this will make the codebase much more readable, so I'll have smaller components that get used/re-used for each page's layout.
+
+
+
+Note 3: Wireframes and design choices
+As for the design, I'm using Stitch to design each of the pages. 
+As I'm the only developer on this project, I don't want to get bogged down in the applications fashion choices, I'd rather spend more time on its function.
+I've copied the HTML from Stitch into https://transform.tools/html-to-jsx to translate the raw html into tsx that I can plug in directly to my components.
+As the Stitch HTML code is huge (~1000 lines of code), I'm going to split each section into its own component - this will adhere to the "pages composed of components" rule from Note 2

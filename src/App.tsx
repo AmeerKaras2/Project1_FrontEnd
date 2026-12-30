@@ -5,6 +5,7 @@ import viteLogo from './assets/vite.svg'
 import './App.css'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Homepage from './pages/Homepage'
+import Portfolio from './pages/Portfolio'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -13,6 +14,7 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path ="/" element={<Homepage />} />
+        <Route path ="/portfolio" element={<Portfolio />} />
       </Routes>
     </BrowserRouter>
    
